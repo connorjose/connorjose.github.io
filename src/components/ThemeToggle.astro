@@ -1,7 +1,8 @@
 ---
 ---
-<button toggle-theme-button class="select-none" title="Toggle theme">
-  <div i-ri-sun-line dark:i-ri-moon-line></div>
+<button toggle-theme-button class="select-none" title="Toggle theme" aria-label="Toggle theme">
+  <span class="to-dark i-ri:lightbulb-fill"></span>
+  <span class="to-light i-ri:lightbulb-line"></span>
 </button>
 <script is:inline>
 const root = document.documentElement;
@@ -36,7 +37,9 @@ function toggleDark(button) {
         `circle(0px at ${x}px ${y}px)`,
         `circle(${radius}px at ${x}px ${y}px)`,
       ];
-    root.animate(
+    // fill: 'forwards' keeps the end state until the transition finishes; cancel
+    // it afterwards or the stale clip (circle 0px) carries into the next toggle
+    const animation = root.animate(
       {
         clipPath: next ? [...clipPath].reverse()
             : clipPath,
@@ -50,6 +53,7 @@ function toggleDark(button) {
           : '::view-transition-new(root)',
       }
     )
+    transition.finished.then(() => animation.cancel())
   })
 }
 
@@ -59,10 +63,24 @@ document.querySelector('[toggle-theme-button]').addEventListener('click', (e) =>
 <style>
 button {
   cursor: pointer;
-  transition: opacity 0.2s ease;
-  opacity: 0.6;
+  color: var(--mute);
+  display: block;
+  padding: 0.8rem;
+  margin: -0.8rem;
 }
 button:hover {
-  opacity: 1;
+  color: var(--fg);
+}
+.to-dark {
+  display: block;
+}
+.to-light {
+  display: none;
+}
+:global(.dark) .to-dark {
+  display: none;
+}
+:global(.dark) .to-light {
+  display: block;
 }
 </style>

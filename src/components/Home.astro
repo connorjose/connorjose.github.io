@@ -1,8 +1,68 @@
 ---
 import IndexMarkdown from '../content/index.mdx'
+import Logo from './Logo.astro'
 ---
-<article class="prose m-auto dark:prose-invert xl:text-xl">
-	<IndexMarkdown />
-</article>
+<div class="wall">
+	<div class="mark"><Logo draw /></div>
+	<article class="label">
+		<IndexMarkdown />
+	</article>
+</div>
 <style>
+	.wall {
+		position: relative;
+		box-sizing: border-box;
+		min-height: 100vh;
+		padding: 1.5rem;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		overflow: hidden;
+	}
+	.mark {
+		position: absolute;
+		right: 4vw;
+		top: -6vh;
+		height: 118vh;
+		aspect-ratio: 37.527 / 55.561;
+		pointer-events: none;
+	}
+	.label {
+		position: relative;
+		max-width: 25rem;
+	}
+	.label :global(h1) {
+		font: inherit;
+		font-weight: 500;
+		margin: 0;
+	}
+	.label :global(p),
+	.label :global(ul) {
+		margin: 0 0 0.9em;
+		padding: 0;
+		list-style: none;
+	}
+	.label :global(.links) {
+		margin: 0 0 -0.7rem;
+	}
+	.label :global(.links a) {
+		display: inline-block;
+		margin-right: 1em;
+		padding: 0.7rem 0;
+	}
+	/* The caption would run into the mark, so stack them */
+	@media (max-width: 1000px), (max-aspect-ratio: 3/2) {
+		.wall {
+			padding-top: min(104vw, 74vh);
+			display: block;
+		}
+		.mark {
+			height: min(100vw, 72vh);
+			top: 1rem;
+			right: 1.5rem;
+		}
+		.label {
+			max-width: 30rem;
+		}
+	}
 </style>

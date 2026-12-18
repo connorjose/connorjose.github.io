@@ -1,5 +1,26 @@
 ---
 import Layout from "../layouts/Layout.astro";
+
+const projects = [
+	{
+		name: 'CmdPalFirefoxExtension',
+		url: 'https://github.com/connorjose/CmdPalFirefoxExtension',
+		description: 'Firefox extension for Command Palette',
+	},
+	{
+		name: 'notey',
+		url: 'https://github.com/connorjose/notey',
+		description: '[What notey does]',
+	},
+];
 ---
-<Layout title="Projects · Connor Brunjes">
+<Layout heading="Projects">
+	<dl class="rows">
+		{projects.map(({ name, url, description }) => (
+			<>
+				<dt><a href={url} target="_blank" rel="noopener noreferrer">{name}</a></dt>
+				<dd>{description}</dd>
+			</>
+		))}
+	</dl>
 </Layout>

@@ -1,14 +1,17 @@
 ---
+import Logo from "../components/Logo.astro"
 import Nav from "../components/Nav.astro"
 import '../styles/global.css'
 
+// A page with a heading gets the quiet inner layout, one without is the full-bleed poster
 const {
-	title = 'Connor Brunjes',
+	heading,
 	description = 'Connor Brunjes, a software developer in Australia building web-based cognitive tests and clinical data tools.',
 } = Astro.props;
+const title = heading ? `${heading} · Connor Brunjes` : 'Connor Brunjes';
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" class:list={{ wall: !heading }}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -26,17 +29,30 @@ const {
 			document.documentElement.classList.toggle('dark', isDark);
 		</script>
 	</head>
-	<body class="color-base">
-		<Nav></Nav>
-		<main class="px-7 py-10">
+	<body>
+		<Nav heading={heading} />
+		<main class:list={{ inner: heading }}>
 			<slot />
 		</main>
+		{heading && <div class="corner"><Logo /></div>}
 	</body>
 </html>
 <style>
 	html, body {
 		margin: 0;
-		width: 100%;
-		height: 100%;
+	}
+	body {
+		position: relative;
+		min-height: 100vh;
+	}
+	.inner {
+		padding: 0 1.5rem 10rem;
+	}
+	.corner {
+		position: absolute;
+		right: 1.5rem;
+		bottom: 1.5rem;
+		height: 7rem;
+		aspect-ratio: 37.527 / 55.561;
 	}
 </style>

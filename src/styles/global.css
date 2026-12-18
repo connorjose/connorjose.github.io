@@ -1,12 +1,65 @@
 html {
+  --bg: #fff;
+  --fg: #111;
+  --mute: #6f6f6f;
+  --mark: #1f3fd1;
   color-scheme: light dark;
-  background: white;
-  color: black;
+  background: var(--bg);
+  color: var(--fg);
   transition: background 0.2s ease;
 }
+html.wall {
+  --bg: #1f3fd1;
+  --fg: #fff;
+  --mute: #fff;
+  --mark: #fff;
+}
 html.dark {
-  background: black;
-  color: white;
+  --bg: #0e0e10;
+  --fg: #e9e9ec;
+  --mute: #9b9b9b;
+  --mark: #1f3fd1;
+}
+
+body {
+  font: 15px/1.45 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+main a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+main a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Two-column listing shared by the inner pages */
+.rows {
+  display: grid;
+  grid-template-columns: minmax(7rem, 16.66%) minmax(0, 31rem);
+  column-gap: 1.5rem;
+  row-gap: 1.6rem;
+  margin: 0;
+}
+.rows dt {
+  color: var(--mute);
+}
+.rows dt a {
+  color: var(--fg);
+}
+.rows dd {
+  margin: 0;
+}
+@media (max-width: 640px) {
+  .rows {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+  .rows dt:not(:first-child) {
+    margin-top: 1.4rem;
+  }
 }
 
 ::view-transition-old(root),
